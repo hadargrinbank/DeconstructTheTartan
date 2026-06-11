@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Tartan</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+  <script src="https://unpkg.com/ml5@latest/dist/ml5.min.js"></script>
+  
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+ <body>
+  <div id="ui-panel">
+    <h1>deconstruct<br>the Tartan</h1>
+    <h3>Colors</h3>
+    <div class="palette-grid">
+      <div class="color-circle active" data-color="#001366" style="background-color: #001366;"></div>
+      <div class="color-circle" data-color="#0c5135" style="background-color: #0c5135;"></div>
+      <div class="color-circle" data-color="#a37b4a" style="background-color: #a37b4a;"></div>
+      <div class="color-circle" data-color="#ffff53" style="background-color: #ffff53;"></div>
+      <div class="color-circle" data-color="#4face9" style="background-color: #4face9;"></div>
+      <div class="color-circle" data-color="#eb3323" style="background-color: #eb3323;"></div>
+    </div>
+
+    <button id="eraser-btn" class="ui-btn">Eraser</button>
+
+    <div class="slider-group">
+      <label>Brush Size: <span id="size-val">12</span></label>
+      <input type="range" id="size-slider" min="2" max="100" value="12">
+    </div>
+
+    <div class="slider-group">
+      <label>Opacity: <span id="opacity-val">100%</span></label>
+      <input type="range" id="opacity-slider" min="10" max="255" value="255">
+    </div>
+
+    <div class="slider-group">
+      <label>Grid Split: <span id="grid-val">1x1</span></label>
+      <input type="range" id="grid-slider" min="1" max="10" value="1">
+    </div>
+
+    <h3>Weave Mode</h3>
+    <div class="weave-grid">
+      <button class="weave-btn active" data-weave="0">All</button>
+      <button class="weave-btn" data-weave="1">Odd Rows</button>
+      <button class="weave-btn" data-weave="2">Even Rows</button>
+      <button class="weave-btn" data-weave="3">Odd Columns</button>
+      <button class="weave-btn" data-weave="4">Even Columns</button>
+    </div>
+
+    <div class="action-buttons">
+      <button id="undo-btn" class="action-btn undo">Undo</button>
+      <button id="clear-btn" class="action-btn clear">Clear</button>
+      <button id="save-btn" class="action-btn save">Save Image</button>
+    </div>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</body>
+</html>

@@ -1,0 +1,185 @@
+@font-face {
+  font-family: 'abkFont-regular'; /* השם שאת נותנת לפונט */
+  src: url('fonts/abkstuttgart-regular-webfont.woff2') format('woff2'); /* הנתיב לקובץ */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #1e1e1e;
+  font-family: 'abkFont-regular', sans-serif;
+}
+
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* הקנבס מאחורה */
+}
+
+/* הפאנל המרחף */
+#ui-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 220px;
+  background: whitesmoke;
+  backdrop-filter: blur(10px); /* אפקט זכוכית מטושטשת מודרני */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: black;
+  z-index: 10; /* הממשק תמיד מעל הקנבס */
+  user-select: none;
+}
+
+#ui-panel h3 {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+  text-align: center;
+  font-family: 'abkFont-regular', sans-serif;
+}
+
+#ui-panel h1 {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-align: center;
+  font-family: 'abkFont-regular', sans-serif;
+}
+
+/* גריד הצבעים */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+  justify-items: center; 
+  align-items: center;
+}
+
+.color-circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-circle:hover {
+  transform: scale(1.1);
+}
+
+.color-circle.active {
+  border-color: whitesmoke;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* סליידרים */
+.slider-group {
+  margin-bottom: 18px;
+}
+
+.slider-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: black;
+  font-family: 'abkFont-regular', sans-serif;
+  letter-spacing: 1px;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  accent-color: black; 
+  cursor: pointer;
+}
+
+/* כפתורי Weave ו-Eraser */
+.ui-btn, .weave-btn {
+  width: 100%;
+  background: whitesmoke;
+  color: black;
+  border: 1px solid black;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-family: 'abkFont-regular', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease; /* מעבר חלק בצבעים */
+}
+
+.weave-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+/* כפתור ה-All יהיה שלם, השאר יתפצלו לשניים */
+.weave-grid button:first-child {
+  grid-column: span 2;
+}
+
+.weave-grid button:not(:first-child) {
+  grid-column: span 1;
+}
+
+.weave-btn {
+  margin-bottom: 0;
+  padding: 6px;
+  font-size: 11px;
+  font-family: 'abkFont-regular', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* כפתורי פעולה תחתונים */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  stroke-width: 0.1;
+  outline-color: #1e1e1e;
+  font-family: 'abkFont-regular', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.action-btn, .eraser-btn {
+  padding: 10px;
+  background: whitesmoke;
+  border: 1px solid black;
+  border-radius: 8px;
+  color: black;
+  font-family: 'abkFont-regular', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease; /* מעבר חלק בצבעים */
+}
+
+/* ========================================= */
+/* הגדרות ה-Hover וה-Active של כל הכפתורים   */
+/* ========================================= */
+
+.ui-btn:hover, 
+.weave-btn:hover, 
+.action-btn:hover, 
+.eraser-btn:hover {
+  background-color: black;
+  color: whitesmoke;
+}
+
+.weave-btn.active, 
+#eraser-btn.active { 
+  background-color: black; 
+  color: whitesmoke; 
+}
